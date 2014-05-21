@@ -1,6 +1,3 @@
-
-## Easy Start
-
 ##### Prerequisites
 *	Install Vagrant:                   http://www.vagrantup.com
 *	Install Virtual Box:               https://www.virtualbox.org/wiki/Downloads
