@@ -1,4 +1,5 @@
 Welcome to the track-communities wiki!
 
-[[Easy Start]]  <br/>
-[[Run Examples]] <br/>
+### Getting Started
+* [[Environment Setup]]  <br/>
+* [[Run Examples]] <br/>
