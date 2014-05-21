@@ -14,7 +14,7 @@ cd /srv/software/distributed-louvain-modularity/example
 ./run_example.sh
 ```
 
-###### AIS Shipping Example Data
+###### RUN AIS SHIPPING EXAMPLE DATA
 
 This will execute the full Track Communities analytics package on AIS shipping data.
 ```
