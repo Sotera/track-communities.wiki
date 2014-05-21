@@ -10,7 +10,7 @@ cd ~
 
 Start up Tangelo web framework.
 ```
-cd /srv/software/distributed-louvain-modularity/example
+cd ~
 tangelo start
 ```
 
