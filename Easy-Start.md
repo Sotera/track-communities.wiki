@@ -61,3 +61,6 @@ Stop your virtual machine.
 ```
     $ vagrant halt
 ```
+
+#### Additional Resources
+* [XDATA VM Wiki](https://github.com/Sotera/xdata-vm/wiki)
