@@ -1,4 +1,4 @@
-SSH into the VM as _bigdata_ and execute the following commands to create data tables and load example data into your system.
+SSH into the VM as _bigdata/bigdata_ and execute the following commands to create data tables and load example data into your system.
 
 ###### ONLY NEED TO RUN ONCE
 
