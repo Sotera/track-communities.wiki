@@ -1,6 +1,6 @@
 ##### Starting Services
 
-SSH into the VM as _bigdata_ and execute the following commands to start up your user-facing services.
+SSH into the VM as _bigdata/bigdata_ and execute the following commands to start up your user-facing services.
 
 Start up Impala search engine and services.
 ```
