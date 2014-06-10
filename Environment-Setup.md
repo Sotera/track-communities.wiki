@@ -39,7 +39,7 @@ Start your virtual machine.
 ```
 SSH into the VM as _bigdata/bigdata_, then edit the following configuration file to add additional properties.  These configuration changes should allow you to protect your single VM machine from memory and node processing issues that may crop up in later steps.
 ```
-    $ vi /etc/hadoop/conf/mapred-site.xml
+    $ sudo vi /etc/hadoop/conf/mapred-site.xml
     
     <property>
       <name>mapred.child.java.opts</name>
