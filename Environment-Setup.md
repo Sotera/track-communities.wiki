@@ -2,7 +2,9 @@
 *	Install Vagrant:                   http://www.vagrantup.com
 *	Install Virtual Box:               https://www.virtualbox.org/wiki/Downloads
 *	Download XDATA VM (xdata-0.1.box): http://sotera.github.io/xdata-vm/ <br/>
-  _Note: Use IE / Firefox. Chrome fails at the end of the download._
+  _Note: Use IE / Firefox. Chrome fails at the end of the download._ <br/>
+
+  _See the XDATA VM wiki for baseline software if installing or setting up on your own machine._
 
 ##### Load VM into Vagrant
 _Note: Version is currently === 0.1_
