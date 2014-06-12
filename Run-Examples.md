@@ -16,7 +16,7 @@ cd /srv/software/distributed-louvain-modularity/example
 
 ###### RUN AIS SHIPPING EXAMPLE DATA
 
-This will execute the full Track Communities analytics package on AIS shipping data.
+This will execute the full Track Communities analytics package on [Automatic Identification System (AIS)](http://en.wikipedia.org/wiki/Automatic_Identification_System) ship/vessel data.
 ```
 cd /srv/software/track-communities
 chmod 755 example.sh
