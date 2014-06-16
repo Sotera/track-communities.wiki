@@ -19,4 +19,8 @@ You will need to identify and edit the following parameters in the Track Communi
     #distributed-louvain-modularity
     LOUVAIN=/srv/software/distributed-louvain-modularity
 
+#### Executing the Script ####
+You pass your configuration file name as a parameter when executing the Track Communities script.
+
+    ./run.sh myexample.ini
 
