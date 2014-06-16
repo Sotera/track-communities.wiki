@@ -25,7 +25,7 @@ Your structure, fields, and format does not need to mirror the given sample file
 
 #### Defining Your Own Data Table ####
 
-The HIVE table SQL file for describing your data is located at:
+The Apache Hive table SQL file for describing your data is located at:
 
     /srv/software/aggregate-micro-paths/hive-streaming/etl.sql
     or
