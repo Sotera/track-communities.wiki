@@ -25,13 +25,13 @@ Your structure, fields, and format does not need to mirror the given sample file
 
 #### Defining Your Own Data Table ####
 
-The Apache Hive table SQL file for describing your data is located at:
+The example Apache Hive table SQL file for describing your data is located at:
 
     /srv/software/aggregate-micro-paths/hive-streaming/etl.sql
     or
     [git repository home]/aggregate-micro-paths/hive-streaming/etl.sql
 
-This should map your data structure similar to as follows:
+You need to map your data into a structure similar to as follows:
 
 	drop table my_example;
 	create external table my_example
