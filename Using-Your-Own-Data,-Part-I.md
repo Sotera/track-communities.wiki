@@ -124,3 +124,4 @@ The key edits you need to you need to worry about are mapping the directories to
 
 *Note: The AggregateMicroPath.py script assumes you place your new data files, configuration files, scripts, etc. in parallel locations as the original example files.  Otherwise, you may need to adjust several includes within the file to find and operate on your data.*
 
+Completing these tasks will confirm that your own data file is valid and you are able to complete the full Track Communities package of analytics, as provided in Part II.
