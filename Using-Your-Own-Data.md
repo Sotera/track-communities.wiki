@@ -47,7 +47,7 @@ This should map your data structure similar to as follows:
 
     drop table my_table_final;
     create table my_table_final as
-    select trim(name) as mmsi, trim(latitude) as latitude, trim(longitude) as longitude, 
+    select trim(name) as name, trim(latitude) as latitude, trim(longitude) as longitude, 
     concat('20', substr(trim(time),1,2), '-', 
            substr(trim(time),3,2), '-', substr(trim(time),5,2),
            ' ', 
