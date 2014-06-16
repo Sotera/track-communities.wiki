@@ -13,6 +13,8 @@ The following sub-sections help describe how you can utilize and customize those
 The example .csv formatted file is located at:
 
     /srv/software/aggregate-micro-paths/hive-streaming/aisShipData.csv
+    or
+    [git repository home]/aggregate-micro-paths/hive-streaming/aisShipData.csv
 
 Your structure, fields, and format does not need to mirror the given sample file, but must contain the following Key Data Fields: <br/>[ ID, TIMESTAMP, LATITUDE, LONGITUDE ]
 
