@@ -1,8 +1,8 @@
 ### Example Files ###
 
 **[Aggregate Micro Paths](https://github.com/Sotera/aggregate-micro-paths)** provides the following example files:
-* a .csv formatted data file
-* a HIVE table SQL file for describing your data,
+* a .csv formatted data file,
+* an Apache Hive table SQL file for describing your data,
 * a configuration file for your data loader and analytic runner,
 * an executable script to load your data and run the analytics
 
@@ -18,8 +18,8 @@ The example .csv formatted file is located at:
 
 Your structure, fields, and format does not need to mirror the given sample file, but must contain the following Key Data Fields: <br/>[ ID, TIMESTAMP, LATITUDE, LONGITUDE ]
 
-    'OCEAN LUCKY',25.20564,120.6755,1203220340
-    'FALCON',24.54659,54.24008,1203220339
+    'OBJECT A ID',25.20564,120.6755,1203220340
+    'OBJECT B ID',24.54659,54.24008,1203220339
     ...
     etc.
 
@@ -33,26 +33,22 @@ The HIVE table SQL file for describing your data is located at:
 
 This should map your data structure similar to as follows:
 
-    drop table my_table;
-    create external table my_table
-    (
-      name string,
-      latitude string,
-      longitude string,
-      time string
-    )
-    ROW FORMAT DELIMITED
-       FIELDS TERMINATED BY ','
-    location '/tmp/my_tableone/';
+	drop table my_example;
+	create external table my_example
+	(
+	  name string,
+	  latitude string,
+	  longitude string,
+	  time string
+	)
+	ROW FORMAT DELIMITED
+	   FIELDS TERMINATED BY ','
+	location '/tmp/my_exampleone/';
 
-    drop table my_table_final;
-    create table my_table_final as
-    select trim(name) as name, trim(latitude) as latitude, trim(longitude) as longitude, 
-    concat('20', substr(trim(time),1,2), '-', 
-           substr(trim(time),3,2), '-', substr(trim(time),5,2),
-           ' ', 
-          substr(trim(time),7,2),':', substr(trim(time),9,2),':00') as dt
-    from my_table;
+	drop table my_example_final;
+	create table my_example_final as
+	select trim(name) as name, trim(latitude) as latitude, trim(longitude) as longitude, concat('20',substr(trim(time),1,2),'-',substr(trim(time),3,2),'-',substr(trim(time),5,2),' ',substr(trim(time),7,2),':',substr(trim(time),9,2),':00') as dt
+	from my_example;
 
 #### Configuring the Data Loader and Analytic Runner ####
 
@@ -103,21 +99,23 @@ The example executable script to load your data and run the analytics is located
 The key edits you need to you need to worry about are mapping the directories to the previous steps' table name values:
 
 	# Prepare data in HDFS and Hive table
-	hadoop fs -rm /tmp/ais_smallone/*
-	hadoop fs -rmdir /tmp/ais_smallone
-	hadoop fs -mkdir /tmp/ais_smallone
-	gzip -d aisShipData.csv.gz
-	hadoop fs -put aisShipData.csv /tmp/ais_smallone/
-	hive -f etl.sql
+	hadoop fs -rm /tmp/my_exampleone/*
+	hadoop fs -rmdir /tmp/my_exampleone
+	hadoop fs -mkdir /tmp/my_exampleone
+	gzip -d myExampleData.csv.gz
+	hadoop fs -put myExampleData.csv /tmp/my_exampleone/
+	hive -f myexample.sql
 
 	# Create output directory, remove old output
 	mkdir -p output
-	rm -f output/micro_path_ais_results.csv
+	rm -f output/micro_path_myexample_results.csv
 
 	# Run Job
-	python AggregateMicroPath.py -c ais.ini
+	python AggregateMicroPath.py -c myexample.ini
 
 	# Get Results
-	echo -e "latitude\tlongitude\tcount\tdate" > output/micro_path_ais_results.csv
-	hive -S -e "select * from micro_path_intersect_counts_ais_small_final;" >> output/micro_path_ais_results.csv
+	echo -e "latitude\tlongitude\tcount\tdate" > output/micro_path_myexample_results.csv
+	hive -S -e "select * from micro_path_intersect_counts_my_example_final;" >> output/micro_path_myexample_results.csv
+
+
 
