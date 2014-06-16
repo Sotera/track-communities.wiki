@@ -53,3 +53,11 @@ This should map your data structure similar to as follows:
            ' ', 
           substr(trim(time),7,2),':', substr(trim(time),9,2),':00') as dt
     from my_table;
+
+#### Configuring the Data Loader and Analytic Runner ####
+
+The example configuration file for your data loader and analytic runner is located at: 
+
+    /srv/software/aggregate-micro-paths/hive-streaming/conf/ais.ini
+    or
+    [git repository home]/aggregate-micro-paths/hive-streaming/conf/ais.ini
