@@ -23,7 +23,7 @@ Your structure, fields, and format does not need to mirror the given sample file
     ...
     etc.
 
-### Defining Your Own Data Table ###
+#### Defining Your Own Data Table ####
 
 The HIVE table SQL file for describing your data is located at:
 
