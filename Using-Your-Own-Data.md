@@ -10,7 +10,8 @@ The following sub-sections help describe how you can utilize and customize those
 
 #### Making Your Own Data File ####
 
-The example .csv formatted file is located at: `/srv/software/aggregate-micro-paths/hive-streaming/aisShipData.csv`
+The example .csv formatted file is located at: 
+    /srv/software/aggregate-micro-paths/hive-streaming/aisShipData.csv
 
 Your structure, fields, and format does not need to mirror the given sample file, but must contain the following Key Data Fields: <br/>[ ID, TIMESTAMP, LATITUDE, LONGITUDE ]
 
