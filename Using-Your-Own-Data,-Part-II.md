@@ -13,6 +13,12 @@ An example runner for running the entire Track Communities package of data and a
 
 #### Things You Need To Setup ####
 You will need to identify and edit the following parameters in the Track Communities script - this should be a one time environment setup tweak.
-* 
+
+    #aggregate-micro-paths location
+    AMP=/srv/software/aggregate-micro-paths
+    #track-communities
+    TRACK_COMMS=/srv/software/track-communities
+    #distributed-louvain-modularity
+    LOUVAIN=/srv/software/distributed-louvain-modularity
 
 
