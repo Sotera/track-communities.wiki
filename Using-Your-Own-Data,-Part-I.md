@@ -88,7 +88,7 @@ The key edits you need to worry about are mapping your table name and field name
     resolution_lon: 0.1
     temporal_split: hour
 
-#### Making Your Own Data File ####
+#### Making Your Own Executable Script ####
 
 The example executable script to load your data and run the analytics is located at:
 
@@ -116,6 +116,11 @@ The key edits you need to you need to worry about are mapping the directories to
 	# Get Results
 	echo -e "latitude\tlongitude\tcount\tdate" > output/micro_path_myexample_results.csv
 	hive -S -e "select * from micro_path_intersect_counts_my_example_final;" >> output/micro_path_myexample_results.csv
+
+#### Running Aggregate Micro Paths ####
+
+    cd /srv/software/aggregate-micro-paths/hive-streaming
+    ./run_myexample.sh
 
 
 
