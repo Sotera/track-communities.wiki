@@ -23,4 +23,33 @@ Your structure, fields, and format does not need to mirror the given sample file
     ...
     etc.
 
+### Defining Your Own Data Table ###
 
+The HIVE table SQL file for describing your data is located at:
+
+    /srv/software/aggregate-micro-paths/hive-streaming/etl.sql
+    or
+    [git repository home]/aggregate-micro-paths/hive-streaming/etl.sql
+
+This should map your data structure similar to as follows:
+
+    drop table my_table;
+    create external table my_table
+    (
+      name string,
+      latitude string,
+      longitude string,
+      time string
+    )
+    ROW FORMAT DELIMITED
+       FIELDS TERMINATED BY ','
+    location '/tmp/my_tableone/';
+
+    drop table my_table_final;
+    create table my_table_final as
+    select trim(name) as mmsi, trim(latitude) as latitude, trim(longitude) as longitude, 
+    concat('20', substr(trim(time),1,2), '-', 
+           substr(trim(time),3,2), '-', substr(trim(time),5,2),
+           ' ', 
+          substr(trim(time),7,2),':', substr(trim(time),9,2),':00') as dt
+    from my_table;
