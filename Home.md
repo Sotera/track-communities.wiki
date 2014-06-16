@@ -1,12 +1,11 @@
 Welcome to the track-communities wiki!
-### Getting Started
 
-[[Environment Setup]]
-
-[[Run Examples]]
-
-[[Testing It All]]
+[[Home]] <br/>
+[[Environment Setup]] <br/>
+[[Run Examples]] <br/>
+[[Testing It All]] <br/>
 
 ---
 
-[[Using Your Own Data, Part I]]
+[[Using Your Own Data, Part I]] <br/>
+[[Using Your Own Data, Part II]] <br/>
