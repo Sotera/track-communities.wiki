@@ -61,3 +61,34 @@ The example configuration file for your data loader and analytic runner is locat
     /srv/software/aggregate-micro-paths/hive-streaming/conf/ais.ini
     or
     [git repository home]/aggregate-micro-paths/hive-streaming/conf/ais.ini
+
+The key edits you need to worry about are mapping your table name and field names to the previous step's values:
+
+    [AggregateMicroPath]
+    table_name:my_example_final
+
+    table_schema_id: name
+    table_schema_dt: dt
+    table_schema_lat: latitude
+    table_schema_lon: longitude
+
+    # in seconds
+    time_filter: 86400
+    # in KM
+    distance_filter: 1000
+
+    # let's just do the whole world
+    lower_left_lat: -90
+    lower_left_lon: -180
+    upper_right_lat: 90
+    upper_right_lon: 180
+
+    trip_name: my_example_final
+
+    # MUST be a factor of 10
+    # 0.1 ~= 10KM, 0.01 ~= 1KM, 0.001 ~= 100M...
+
+    resolution_lat: 0.1
+    resolution_lon: 0.1
+    temporal_split: hour
+
