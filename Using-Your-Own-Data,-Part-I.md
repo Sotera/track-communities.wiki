@@ -122,5 +122,5 @@ The key edits you need to you need to worry about are mapping the directories to
     cd /srv/software/aggregate-micro-paths/hive-streaming
     ./run_myexample.sh
 
-
+*Note: The AggregateMicroPath.py script assumes you place your new data files, configuration files, scripts, etc. in parallel locations as the original example files.  Otherwise, you may need to adjust several includes within the file to find and operate on your data.*
 
