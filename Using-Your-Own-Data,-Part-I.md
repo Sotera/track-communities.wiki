@@ -18,8 +18,8 @@ The example .csv formatted file is located at:
 
 Your structure, fields, and format does not need to mirror the given sample file, but must contain the following Key Data Fields: <br/>[ ID, TIMESTAMP, LATITUDE, LONGITUDE ]
 
-    'OBJECT A ID',25.20564,120.6755,1203220340
-    'OBJECT B ID',24.54659,54.24008,1203220339
+    'OBJECTAID',25.20564,120.6755,1203220340
+    'OBJECTBID',24.54659,54.24008,1203220339
     ...
     etc.
 
