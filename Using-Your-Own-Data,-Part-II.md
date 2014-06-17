@@ -24,3 +24,7 @@ You pass your configuration file name as a parameter when executing the Track Co
 
     ./run.sh myexample.ini
 
+#### Testing It All ####
+See the [[Testing It All]] section for how to start up and utilize your data within the application.  
+
+If your VM is already running and services started, your new data set should show up automatically in the [CONFIG] data source drop down.
