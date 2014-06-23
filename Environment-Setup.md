@@ -34,6 +34,8 @@ There is a folder called 'vagrant' within this project.  Copy the contents of th
 
 ###### Option B: Use Manual Installation
 
+SSH into the VM as bigdata/bigdata and execute the following series of commands:
+
 Install Aggregate Micro Paths:
 
     cd /srv/software/
