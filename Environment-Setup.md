@@ -31,7 +31,36 @@ _Note: xdata-vm-0.2.box release should have these pre-loaded for you._
 There is a folder called 'vagrant' within this project.  Copy the contents of the folder to the location of your vagrant initialization (above).
 
 ###### Option B: Use Manual Installation
-See the XDATA Installation .docx AND/OR .txt file included within project for details on manual installation of required components.
+
+Install Aggregate Micro Paths:
+
+    cd /srv/software/
+    git clone https://github.com/Sotera/aggregate-micro-paths.git
+    
+Install Distributed Louvain Modularity:
+
+    cd /srv/software/
+    wget https://github.com/Sotera/distributed-louvain-modularity/releases/download/v1.0_chd4.5.0_giraph1.0.0/distributed-louvain-modularity-cdh4.5.0-giraph1.0.0-bin.tar.gz
+    tar -xvf distributed-louvain-modularity-cdh4.5.0-giraph1.0.0-bin.tar.gz
+
+Install Track Communities:
+    
+    cd /srv/software/
+    git clone https://github.com/Sotera/track-communities.git
+    cd ~
+    ln -s /srv/software/track-communities/tangelo_html tangelo_track_communities
+    vi start_track_communities.sh
+        > tangelo -nc --host 0.0.0.0 --port 8000 --logdir tmp/ --root tangelo_track_communities/ start
+    chmod 777 start_track_communities.sh
+
+Install python interface for Impala:
+
+    pip install impyla==0.7
+    python
+        > import impala
+        > client = impala.ImpalaBeeswaxClient('localhost:21000')
+        > client.connect()
+        > print client.execute("show tables")
 
 ##### Additional Configurations
 
