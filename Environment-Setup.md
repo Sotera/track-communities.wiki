@@ -27,6 +27,8 @@ Initialize a new VM based on the XDATA VM box configuration.
 
 _Note: xdata-vm-0.2.box release should have these pre-loaded for you._
 
+_Note: xdata-vm-0.2.1.box release should also include Track Communities pre-installed._
+
 ###### Option A: Use Vagrant Provisioning
 There is a folder called 'vagrant' within this project.  Copy the contents of the folder to the location of your vagrant initialization (above).
 
