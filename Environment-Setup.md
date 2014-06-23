@@ -38,33 +38,28 @@ SSH into the VM as bigdata/bigdata and execute the following series of commands:
 
 Install Aggregate Micro Paths:
 
-    cd /srv/software/
-    git clone https://github.com/Sotera/aggregate-micro-paths.git
+    $ cd /srv/software/
+    $ git clone https://github.com/Sotera/aggregate-micro-paths.git
     
 Install Distributed Louvain Modularity:
 
-    cd /srv/software/
-    wget https://github.com/Sotera/distributed-louvain-modularity/releases/download/v1.0_chd4.5.0_giraph1.0.0/distributed-louvain-modularity-cdh4.5.0-giraph1.0.0-bin.tar.gz
-    tar -xvf distributed-louvain-modularity-cdh4.5.0-giraph1.0.0-bin.tar.gz
+    $ cd /srv/software/
+    $ wget https://github.com/Sotera/distributed-louvain-modularity/releases/download/v1.0_chd4.5.0_giraph1.0.0/distributed-louvain-modularity-cdh4.5.0-giraph1.0.0-bin.tar.gz
+    $ tar -xvf distributed-louvain-modularity-cdh4.5.0-giraph1.0.0-bin.tar.gz
 
 Install Track Communities:
     
-    cd /srv/software/
-    git clone https://github.com/Sotera/track-communities.git
-    cd ~
-    ln -s /srv/software/track-communities/tangelo_html tangelo_track_communities
-    vi start_track_communities.sh
+    $ cd /srv/software/
+    $ git clone https://github.com/Sotera/track-communities.git
+    $ cd ~
+    $ ln -s /srv/software/track-communities/tangelo_html tangelo_track_communities
+    $ vi start_track_communities.sh
         > tangelo -nc --host 0.0.0.0 --port 8000 --logdir tmp/ --root tangelo_track_communities/ start
-    chmod 777 start_track_communities.sh
+    $ chmod 777 start_track_communities.sh
 
 Install python interface for Impala:
 
-    pip install impyla==0.7
-    python
-        > import impala
-        > client = impala.ImpalaBeeswaxClient('localhost:21000')
-        > client.connect()
-        > print client.execute("show tables")
+    $ pip install impyla==0.7
 
 ##### Additional Configurations
 
@@ -96,6 +91,18 @@ Stop your virtual machine.
 ```
     $ vagrant halt
 ```
+
+#### Testing the System ####
+
+Test the following commands to ensure system is appropriately configured: 
+
+    $ hadoop fs -ls /
+    $hive -e "show tables"
+    $ python
+        > import impala
+        > client = impala.ImpalaBeeswaxClient('localhost:21000')
+        > client.connect()
+        > print client.execute("show tables")
 
 #### Additional Resources
 * [XDATA VM Wiki](https://github.com/Sotera/xdata-vm/wiki)
