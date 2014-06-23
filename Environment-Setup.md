@@ -94,15 +94,25 @@ Stop your virtual machine.
 
 #### Testing the System ####
 
-Test the following commands to ensure system is appropriately configured: 
+Start your virtual machine.
+ 
+    $ vagrant up
+
+
+SSH into the VM as _bigdata/bigdata_, then test the following commands to ensure system is appropriately configured: 
 
     $ hadoop fs -ls /
-    $hive -e "show tables"
+    $ hive -e "show tables"
     $ python
         > import impala
         > client = impala.ImpalaBeeswaxClient('localhost:21000')
         > client.connect()
         > print client.execute("show tables")
+
+Stop your virtual machine.
+
+    $ vagrant halt
+
 
 #### Additional Resources
 * [XDATA VM Wiki](https://github.com/Sotera/xdata-vm/wiki)
