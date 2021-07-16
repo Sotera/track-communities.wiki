@@ -12,9 +12,20 @@ _See the XDATA VM wiki for baseline software if installing or setting up on your
 ## Load VM into Vagrant
 This is three steps:
 
+1. Go to the folder with the data-[version].box file.
+ 
+2. Add the XDATA VM box definition to Vagrant:
+```
+$ vagrant box add  xdata-vm-[version]  [path_to_file]/xdata-[version].box
+```
 
-1. Add the XDATA VM box definition to Vagrant:`$ vagrant box add  xdata-vm-[version]  [path_to_file]/xdata-[version].box`.  Example:
-```shell
+3. Initialize a new VM based on the XDATA VM box configuration.
+```
+    $ vagrant init xdata-vm-[version]
+```
+
+## Example
+```zsh
 (base) ~/vm/xdata-vm-0.2.1 % vagrant box add xdata-vm-0.2.1 xdata-0.2.1.box
 ==> box: Box file was not detected as metadata. Adding it directly...
 ==> box: Adding box 'xdata-vm-0.2.1' (v0) for provider: 
@@ -22,17 +33,56 @@ This is three steps:
 ==> box: Successfully added box 'xdata-vm-0.2.1' (v0) for 'virtualbox'!
 ```
 
-2. Create location for hosting your VM files.
+```zsh
+(base) ~/vm/xdata-vm-0.2.1 % vagrant init xdata-vm-0.2.1
+A `Vagrantfile` has been placed in this directory. You are now
+ready to `vagrant up` your first virtual environment! Please read
+the comments in the Vagrantfile as well as documentation on
+`vagrantup.com` for more information on using Vagrant.
 ```
-    $ mkdir [path_to_virtual_machines_home]/xdata-vm-[version]
-```
-For example `mkdir ~/vm/xdata-vm-0.2.1`.
 
-3. Initialize a new VM based on the XDATA VM box configuration.
+```zsh
+(base) ~/vm/xdata-vm-0.2.1 % vagrant up
+Bringing machine 'default' up with 'virtualbox' provider...
+==> default: Importing base box 'xdata-vm-0.2.1'...
+Progress: 90%      ⬅︎⬅︎⬅︎ This step can take a minute or so
+==> default: Importing base box 'xdata-vm-0.2.1'...
+==> default: Matching MAC address for NAT networking...
+==> default: Setting the name of the VM: xdata-vm-021_default_1626462962175_24688
+==> default: Clearing any previously set network interfaces...
+==> default: Preparing network interfaces based on configuration...
+    default: Adapter 1: nat
+==> default: Forwarding ports...
+    default: 22 (guest) => 2222 (host) (adapter 1)
+==> default: Booting VM...
+==> default: Waiting for machine to boot. This may take a few minutes...
+    default: SSH address: 127.0.0.1:2222
+    default: SSH username: vagrant
+    default: SSH auth method: private key
+    default: 
+    default: Vagrant insecure key detected. Vagrant will automatically replace
+    default: this with a newly generated keypair for better security.
+    default: 
+    default: Inserting generated public key within guest...
+    default: Removing insecure key from the guest if it's present...
+    default: Key inserted! Disconnecting and reconnecting using new SSH key...
+==> default: Machine booted and ready!
+==> default: Checking for guest additions in VM...
+    default: The guest additions on this VM do not match the installed version of
+    default: VirtualBox! In most cases this is fine, but in rare cases it can
+    default: prevent things such as shared folders from working properly. If you see
+    default: shared folder errors, please make sure the guest additions within the
+    default: virtual machine match the version of VirtualBox you have installed on
+    default: your host and reload your VM.
+    default: 
+    default: Guest Additions Version: 4.1.12
+    default: VirtualBox Version: 6.1
+==> default: Mounting shared folders...
+    default: /vagrant => /Users/.../vm/xdata-vm-0.2.1
 ```
-    $ cd [path_to_virtual_machines_home]/xdata-vm-[version]
-    $ vagrant init xdata-vm-[version]
-```
+
+
+
 ## Install Project Components
 
 No longer needed. For older versions, see [Old-Install-Components](https://github.com/Sotera/track-communities/wiki/Old-Install-Components)
