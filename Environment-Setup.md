@@ -15,13 +15,13 @@ This is three steps:
 1. Go to the folder with the data-[version].box file.
  
 2. Add the XDATA VM box definition to Vagrant:
-```
-$ vagrant box add  xdata-vm-[version]  [path_to_file]/xdata-[version].box
+```zsh
+% vagrant box add  xdata-vm-[version]  [path_to_file]/xdata-[version].box
 ```
 
 3. Initialize a new VM based on the XDATA VM box configuration.
-```
-    $ vagrant init xdata-vm-[version]
+```zsh
+% vagrant init xdata-vm-[version]
 ```
 
 ## Example
@@ -45,8 +45,7 @@ the comments in the Vagrantfile as well as documentation on
 (base) ~/vm/xdata-vm-0.2.1 % vagrant up
 Bringing machine 'default' up with 'virtualbox' provider...
 ==> default: Importing base box 'xdata-vm-0.2.1'...
-Progress: 90%      ⬅︎⬅︎⬅︎ This step can take a minute or so
-==> default: Importing base box 'xdata-vm-0.2.1'...
+Progress: 90%      ⬅︎⬅︎⬅︎ This step can take a minute or so ⬅︎⬅︎⬅︎
 ==> default: Matching MAC address for NAT networking...
 ==> default: Setting the name of the VM: xdata-vm-021_default_1626462962175_24688
 ==> default: Clearing any previously set network interfaces...
@@ -85,9 +84,7 @@ Progress: 90%      ⬅︎⬅︎⬅︎ This step can take a minute or so
 
 ## Install Project Components
 
-No longer needed. For older versions, see [Old-Install-Components](https://github.com/Sotera/track-communities/wiki/Old-Install-Components)
-* `xdata-vm-0.2.box` release has these components pre-loaded for you.
-* `xdata-vm-0.2.1.box` release also includes Track Communities, pre-installed. 
+No longer needed as of 0.2. For older versions, see [Old-Install-Components](https://github.com/Sotera/track-communities/wiki/Old-Install-Components).
 
 
 ## Additional Configurations
