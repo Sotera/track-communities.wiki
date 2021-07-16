@@ -1,67 +1,46 @@
-##### Prerequisites
+## Prerequisites
 *	Install Vagrant:                   http://www.vagrantup.com
 *	Install Virtual Box:               https://www.virtualbox.org/wiki/Downloads
-*	Download XDATA VM (xdata-0.1.box): http://sotera.github.io/xdata-vm/ <br/>
-  _Note: Use IE / Firefox. Chrome fails at the end of the download._ <br/>
+*	Download XDATA VM 
+  * (xdata-0.2.1.box): http://sotera.github.io/xdata-vm/ 
+  * _Note: **huge** 4GB file - see if we can slim that down._
+  * _Note: Use IE / Firefox. Chrome may fail at the end of the download._
+  * Tested 2021-07-16.
 
-  _See the XDATA VM wiki for baseline software if installing or setting up on your own machine._
+_See the XDATA VM wiki for baseline software if installing or setting up on your own machine._
 
-##### Load VM into Vagrant
-_Note: Version is currently === 0.1_
+## Load VM into Vagrant
+This is three steps:
+1. `vagrant box add`
+2. `mkdir` and `cd`
+3. `vagrant init`
 
 
 Add the XDATA VM box definition to Vagrant.
+_Note: [version] is currently === 0.2.1_
 ```
-    $ vagrant box add  xdata-vm-[version]  [path_to_file]\xdata-0.1.box
+    $ vagrant box add  xdata-vm-[version]  [path_to_file]/xdata-[version].box
 ```
 Create a location for hosting your VM files.
 ```
-    $ mkdir [path_to_virtual_machines_home]\xdata-vm-[version]
+    $ mkdir [path_to_virtual_machines_home]/xdata-vm-[version]
 ```
+For example `mkdir ~/vm/xdata-vm-0.2.1`.
+
 Initialize a new VM based on the XDATA VM box configuration.
 ```
-    $ cd [path_to_virtual_machines_home]\xdata-vm-[version]
+    $ cd [path_to_virtual_machines_home]/xdata-vm-[version]
     $ vagrant init xdata-vm-[version]
 ```
-##### Install Project Components
+## Install Project Components
 
-_Note: xdata-vm-0.2.box release should have these pre-loaded for you._
+No longer needed.
+* `xdata-vm-0.2.box` release has these components pre-loaded for you.
+* `xdata-vm-0.2.1.box` release also includes Track Communities, pre-installed.
 
-_Note: xdata-vm-0.2.1.box release should also include Track Communities pre-installed._
+For older versions, see OldInstallComponents
 
-###### Option A: Use Vagrant Provisioning
-There is a folder called 'vagrant' within this project.  Copy the contents of the folder to the location of your vagrant initialization (above).
-
-###### Option B: Use Manual Installation
-
-SSH into the VM as bigdata/bigdata and execute the following series of commands:
-
-Install Aggregate Micro Paths:
-
-    $ cd /srv/software/
-    $ git clone https://github.com/Sotera/aggregate-micro-paths.git
-    
-Install Distributed Louvain Modularity:
-
-    $ cd /srv/software/
-    $ wget https://github.com/Sotera/distributed-louvain-modularity/releases/download/v1.0_chd4.5.0_giraph1.0.0/distributed-louvain-modularity-cdh4.5.0-giraph1.0.0-bin.tar.gz
-    $ tar -xvf distributed-louvain-modularity-cdh4.5.0-giraph1.0.0-bin.tar.gz
-
-Install Track Communities:
-    
-    $ cd /srv/software/
-    $ git clone https://github.com/Sotera/track-communities.git
-    $ cd ~
-    $ ln -s /srv/software/track-communities/tangelo_html tangelo_track_communities
-    $ vi start_track_communities.sh
-        > tangelo -nc --host 0.0.0.0 --port 8000 --logdir tmp/ --root tangelo_track_communities/ start
-    $ chmod 777 start_track_communities.sh
-
-Install python interface for Impala:
-
-    $ pip install impyla==0.7
-
-##### Additional Configurations
+## Additional Configurations
 
 Start your virtual machine.
 ```    
@@ -92,7 +71,7 @@ Stop your virtual machine.
     $ vagrant halt
 ```
 
-#### Testing the System ####
+## Testing the System 
 
 Start your virtual machine.
  
@@ -100,7 +79,7 @@ Start your virtual machine.
 
 
 SSH into the VM as _bigdata/bigdata_, then test the following commands to ensure system is appropriately configured: 
-
+```shell
     $ hadoop fs -ls /
     $ hive -e "show tables"
     $ python
@@ -108,11 +87,11 @@ SSH into the VM as _bigdata/bigdata_, then test the following commands to ensure
         > client = impala.ImpalaBeeswaxClient('localhost:21000')
         > client.connect()
         > print client.execute("show tables")
-
+```
 Stop your virtual machine.
-
+```shell
     $ vagrant halt
+```
 
-
-#### Additional Resources
+## Additional Resources
 * [XDATA VM Wiki](https://github.com/Sotera/xdata-vm/wiki)
