@@ -13,11 +13,15 @@ _See the XDATA VM wiki for baseline software if installing or setting up on your
 This is three steps:
 
 
-1. Add the XDATA VM box definition to Vagrant.
-_Note: [version] is currently === 0.2.1_
+1. Add the XDATA VM box definition to Vagrant:`$ vagrant box add  xdata-vm-[version]  [path_to_file]/xdata-[version].box`.  Example:
+```shell
+(base) ~/vm/xdata-vm-0.2.1 % vagrant box add xdata-vm-0.2.1 xdata-0.2.1.box
+==> box: Box file was not detected as metadata. Adding it directly...
+==> box: Adding box 'xdata-vm-0.2.1' (v0) for provider: 
+    box: Unpacking necessary files from: file:///Users/.../vm/xdata-vm-0.2.1/xdata-0.2.1.box
+==> box: Successfully added box 'xdata-vm-0.2.1' (v0) for 'virtualbox'!
 ```
-    $ vagrant box add  xdata-vm-[version]  [path_to_file]/xdata-[version].box
-```
+
 2. Create location for hosting your VM files.
 ```
     $ mkdir [path_to_virtual_machines_home]/xdata-vm-[version]
