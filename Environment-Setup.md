@@ -84,7 +84,33 @@ Progress: 90%      ⬅︎⬅︎⬅︎ This step can take a minute or so ⬅︎�
 
 ## Install Project Components
 
-No longer needed as of 0.2. For older versions, see [Old-Install-Components](https://github.com/Sotera/track-communities/wiki/Old-Install-Components).
+As of 0.2, the Sotera components are included. For older versions, see [Old-Install-Components](https://github.com/Sotera/track-communities/wiki/Old-Install-Components).
+
+However, **you need to get the Python interface for Impala**:
+
+1. Fix the apt-get package manager. The config files are now out of date. 
+
+```bash
+$ sudo sed -i -e 's/archive.ubuntu.com\|security.ubuntu.com/old-releases.ubuntu.com/g' /etc/apt/sources.list
+
+$ ls /etc/apt/sources.list.d
+cloudera-impala.list  cloudera.list  docker.list  java.list   r.list
+
+$ sudo sed -i -e 's/impala1/impala1.4.0' /etc/apt/sources.list.d/
+cloudera-impala.list  cloudera.list         docker.list           java.list             r.list
+$ sudo sed -i -e 's/impala1/impala1.4.0/g' /etc/apt/sources.list.d/cloudera-impala.list 
+$ sudo sed -i -e 's/cdh4/cdh4.7.0/g' /etc/apt/sources.list.d/cloudera.list
+$ sudo rm /etc/apt/sources.list.d/docker.list 
+
+$ sudo apt-get update
+$ sudo apt-get update --fix-missing
+```
+
+2. Get pip and install Python interface to Impala:
+```bash
+$ sudo apt-get install python-pip
+$ pip install impyla==0.7
+```
 
 
 ## Additional Configurations
