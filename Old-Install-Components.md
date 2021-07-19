@@ -33,7 +33,7 @@ SSH into the VM as bigdata/bigdata (`vagrant ssh`) and execute the following ser
         > tangelo -nc --host 0.0.0.0 --port 8000 --logdir tmp/ --root tangelo_track_communities/ start
     $ chmod 777 start_track_communities.sh
 ```
-4. Install python interface for Impala:
-```bash
-    $ pip install impyla==0.7
-```
+
+---
+
+Moved the python impala instructions back to the main page, as that seems not to be in the 0.2.1 VM, though the above are.
