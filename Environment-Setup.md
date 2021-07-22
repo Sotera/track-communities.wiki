@@ -1,9 +1,19 @@
+## Warning
+
+The .box files we have appear to be missing one or two things which are now nearly impossible to install because the images are so old their version of `pip` doesn't use SSL, so PyPI rejects it.  (Image 0.2.1 uses `pip` 1.0.  As of mid-2021 pip is on v.21.1. 
+
+We'll try to rebuild on a modern VM / Docker image.  
+
+Otherwise, here's notes on how it used to work, mixed with attempts to fix it. 
+
+
 ## Prerequisites
 * Install Vagrant:                   http://www.vagrantup.com
+  * TODO: Remove this dependency. Just use VirtualBox or Docker
 * Install Virtual Box:               https://www.virtualbox.org/wiki/Downloads
 * Download XDATA VM 
    * (xdata-0.2.1.box): http://sotera.github.io/xdata-vm/ 
-   * _Note: **huge** 4GB file - see if we can slim that down._
+   * _Note: 4GB VM file - see if we can slim that down._
    * _Note: Use IE / Firefox. Chrome may fail at the end of the download._
    * Tested 2021-07-16.
 
@@ -13,18 +23,19 @@ _See the XDATA VM wiki for baseline software if installing or setting up on your
 This is three steps:
 
 1. Go to the folder with the data-[version].box file.
+   Let's assume you are using 0.2.1. (Change as needed.)
  
 2. Add the XDATA VM box definition to Vagrant:
 ```zsh
-% vagrant box add  xdata-vm-[version]  [path_to_file]/xdata-[version].box
+% vagrant box add  xdata-vm-0.2.1  ./xdata-0.2.1.box
 ```
 
 3. Initialize a new VM based on the XDATA VM box configuration.
 ```zsh
-% vagrant init xdata-vm-[version]
+% vagrant init xdata-vm-0.2.1
 ```
 
-## Example
+### Example
 ```zsh
 (base) ~/vm/xdata-vm-0.2.1 % vagrant box add xdata-vm-0.2.1 xdata-0.2.1.box
 ==> box: Box file was not detected as metadata. Adding it directly...
@@ -80,35 +91,83 @@ Progress: 90%      ⬅︎⬅︎⬅︎ This step can take a minute or so ⬅︎�
     default: /vagrant => /Users/.../vm/xdata-vm-0.2.1
 ```
 
+### Sanity Check
+Okay, you should now have a running VM!
+* The VirtualBox VM will be in a new folder like `../xdata-021_default_162649866.../` 
+* Vagrant will create a matching `.vbox` (not .box) file: `xdata-021_default_162649866....vbox`.  
+* (The long string of digits is a random unique ID.)
 
+1. ssh into the box
+```sh
+vagrant@xdata:~$ vagrant ssh
+Welcome to Ubuntu 12.04.4 LTS (GNU/Linux 3.8.0-39-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com/
+
+  System information as of Thu Jul 22 12:58:17 UTC 2021
+
+  System load:  0.71               Processes:              91
+  Usage of /:   19.4% of 39.34GB   Users logged in:        0
+  Memory usage: 16%                IP address for eth0:    10.0.2.15
+  Swap usage:   0%                 IP address for docker0: 172.17.42.1
+
+  Graph this data and manage this system at:
+    https://landscape.canonical.com/
+
+  Get cloud support with Ubuntu Advantage Cloud Guest:
+    http://www.ubuntu.com/business/services/cloud
+
+Last login: Thu Jun 19 23:15:21 2014 from 10.0.2.2
+vagrant@xdata:~$ whoami
+vagrant
+```
+
+2. Check that this machine has network access:
+```sh
+vagrant@xdata:~$ ping google.com
+PING google.com (172.217.13.238) 56(84) bytes of data.
+64 bytes from iad23s61-in-f14.1e100.net (172.217.13.238): icmp_req=1 ttl=63 time=48.5 ms
+64 bytes from iad23s61-in-f14.1e100.net (172.217.13.238): icmp_req=2 ttl=63 time=88.3 ms
+```
+
+If that doesn't work, stop.  There is something wrong with your VirtualBox setup. If on a Mac, check your System Settings ➛ Security & Privacy: you may have to allow VirtualBox to control your machine, and on newer OS X you will have to reboot (augh) because Apple disallowed hot kernel changes like that.
 
 ## Install Project Components
 
-As of 0.2, the Sotera components are included. For older versions, see [Old-Install-Components](https://github.com/Sotera/track-communities/wiki/Old-Install-Components).
+**TODO:** Replace this by just sending a newer .box!
 
-However, **you need to get the Python interface for Impala**:
+As of 0.2, the Sotera components are (mostly) included. (For older versions, see [Old-Install-Components](https://github.com/Sotera/track-communities/wiki/Old-Install-Components).)  *However*:
+* It seems to lack the Python interface for Impala.  
+* You can't `pip install python-impala`, because `pip` seems to be missing.  
+* You can't `apt-get install pip`, because the `apt` config is years out of date.  
+
+So:
 
 1. Fix the apt-get package manager. The config files are now out of date. 
 
 ```bash
-$ sudo sed -i -e 's/archive.ubuntu.com\|security.ubuntu.com/old-releases.ubuntu.com/g' /etc/apt/sources.list
+$ sudo sed -i -e \
+    's/archive.ubuntu.com\|security.ubuntu.com/old-releases.ubuntu.com/g' \
+    /etc/apt/sources.list
 
 $ ls /etc/apt/sources.list.d
 cloudera-impala.list  cloudera.list  docker.list  java.list   r.list
 
-$ sudo sed -i -e 's/impala1/impala1.4.0' /etc/apt/sources.list.d/
-cloudera-impala.list  cloudera.list         docker.list           java.list             r.list
 $ sudo sed -i -e 's/impala1/impala1.4.0/g' /etc/apt/sources.list.d/cloudera-impala.list 
 $ sudo sed -i -e 's/cdh4/cdh4.7.0/g' /etc/apt/sources.list.d/cloudera.list
-$ sudo rm /etc/apt/sources.list.d/docker.list 
+$ sudo mv /etc/apt/sources.list.d/docker.list /etc/apt/sources.list.d/__docker.list__
 
 $ sudo apt-get update
-$ sudo apt-get update --fix-missing
 ```
 
-2. Get pip and install Python interface to Impala:
-```bash
-$ sudo apt-get install python-pip
+
+
+2. Get pip and install Python interface to Impala. Note you need to force a `pip` upgrade because PyPi won't accept non-SSL connections anymore. And that will require a release upgrade. *Sigh*
+
+```sh
+$ sudo do-release-upgrade
+<restart>
+$ sudo apt-get install python-pip --upgrade
 $ pip install impyla==0.7
 ```
 
