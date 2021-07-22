@@ -1,6 +1,6 @@
 ## Warning
 
-The .box files we have appear to be missing one or two things which are now nearly impossible to install because the images are so old their version of `pip` doesn't use SSL, so PyPI rejects it.  (Image 0.2.1 uses `pip` 1.0.  As of mid-2021 pip is on v.21.1. 
+The .box files we have appear to be missing one or two things which are now nearly impossible to install because the images are so old the package managers don't work anymore.  For example, even after you fix `apt-get` so you can install `pip`, it gives you v.1.0, when `pip` is now on v.21.1. Somewhere back around v.9 PyPI stopped accepting non-SSL connections, so you cannot `pip install` from this VM without a full upgrade. 
 
 We'll try to rebuild on a modern VM / Docker image.  
 
